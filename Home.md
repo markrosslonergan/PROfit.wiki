@@ -44,16 +44,17 @@ This section is incomplete but allows for the definition of all physics "rules" 
 ```
 The above tells us that in the model "3+1" we will have three possible rules, identified by the index's 0,1,2 and correspond to No Osc, NuMU appearance and NuApp. Mode index `0` should always correspond to no-effect and subchannels will default to this if none other are given.
 
-## The `MCfile` section (aka where does out Monte Carlo go?)
+## The `MCfile` section (aka where does our Monte Carlo go?)
+This is the most important, but complex XML element. It explains what, where and why in regards the defined subchannels of the analysis. 
+Here is a example snapshot of two MCFiles. 
 
 ```xml
 <MCFile treename="events/selectedNu" filename="my_fake_numufile.root" scale = "1.0" maxevents="50000" pot="1"> 
     <friend treename="events/multisimTree" filename="selmy_fake_numufile.roott"/>
     <friend treename="events/multisigmaTree" filename="my_fake_numufile.root"/>
      <branch
-         name                  = "recoE"
-         type                  = "double"
          associated_subchannel = "nu_SBND_numu_cc"
+         name                  = "recoE"
          model_rule            = "1"
          true_param_name       = "trueE" 
          true_L_name           = "trueL / 1000"
@@ -66,9 +67,8 @@ The above tells us that in the model "3+1" we will have three possible rules, id
     <friend treename="events/multisimTree" filename="my_fake_nuefile.root"/>
     <friend treename="events/multisigmaTree" filename="my_fake_nuefile.root"/>
      <branch
-         name                  = "recoE"
-         type                  = "double"
          associated_subchannel = "nu_SBND_nue_nc"
+         name                  = "recoE"
          model_rule            = "1"
          true_param_name       = "trueE" 
          true_L_name           = "trueL / 1000"
@@ -76,9 +76,18 @@ The above tells us that in the model "3+1" we will have three possible rules, id
          additional_weight     = "0.3"
          />
 </MCFile>
-
-
 ```
+The first few attributes give the filename (aka full path to the file) and the treename to load. Now we often have many trees in a file, so the `friend` element allows for friending any umber of TTrees from the same or multiple files. 
+
+The most important aspect is the `branch` tag with the following attributes
+* `associated_subchannel` :  This is the subchannel to fill with this file (in mode_detector_channel_subchannel unique tag defined above)
+* `name` : Its called name, but this is the actual formula to fill into the subchannel (it can be anything a TTreeFormula can take, so any function of branch names
+* `model_rule` : What rule to apply? Use the index defined in `model` above. defaults to 0, i.e no rule.
+* `true_param_name` :  The truth formula, again anything a TTreeFormula or TTree->Draw() can use.
+* `true_L_name` : Will make this more generic soon in regards any umber of truth variables, hard coded for L: baseline right now. Again a TTreeFormula enabled input.
+* `pdg_name` :  Not currently used, oscillated via model rules as described above. 
+* `additional_weight` : Can be a cut (defined as any TTreeFormula) or scaling to apply event by event.
+
 
 
 # Making a quick sensitivity contour #
