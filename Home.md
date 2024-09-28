@@ -33,8 +33,7 @@ The `mode`, `detector`, `channel` and `subchannel` tags must not contains unders
 At this stage we have not defined what the variable is, or how to fill it from MC, this is just a bookeeping step to define exactly the binning and spectra we want to fill. Filling it is defined later when we get to the MCfile portion. 
 
 ## The `model_rule` section (aka defining the physics model)
-This section is incomplete but allows for the 
-Similar to the channel and subchannel above, this section spells out the bookeeping of the model, but the physics itself is described elsewhere (currently in the `PROsc.c` class itself.)  
+This section is incomplete but allows for the definition of all physics "rules" that should be applied to any given subchannel defined above. Similar to the channel and subchannel above, this section spells out the bookeeping of the model, but the physics itself is described elsewhere (currently in the `PROsc.c` class itself.)  
 
 ```xml
 <model tag="3plus1">
@@ -55,7 +54,6 @@ The above tells us that in the model "3+1" we will have three possible rules, id
          name                  = "recoE"
          type                  = "double"
          associated_subchannel = "nu_SBND_numu_cc"
-         oscillate             = "true"
          model_rule            = "1"
          true_param_name       = "trueE" 
          true_L_name           = "trueL / 1000"
@@ -71,7 +69,6 @@ The above tells us that in the model "3+1" we will have three possible rules, id
          name                  = "recoE"
          type                  = "double"
          associated_subchannel = "nu_SBND_nue_nc"
-         oscillate             = "true"
          model_rule            = "1"
          true_param_name       = "trueE" 
          true_L_name           = "trueL / 1000"
