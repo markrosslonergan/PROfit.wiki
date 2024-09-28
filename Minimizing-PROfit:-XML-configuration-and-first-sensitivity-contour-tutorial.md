@@ -123,7 +123,17 @@ Its arguments are
   -b,--binned                 Do you want to weight event-by-event. [Default no, but for testing and rapid sens, I would use it]
   -m,--max INT                Max number of events to run over [Default all, Also can be set in XML. Mainly for debugging]
 ```
-So recommended example would be 
+Global verbosity is as follows,  1: Error, 2: Warning, 3 Info, 4 Debug. But at the moment we are a bit loosey goosey applying it strictly. 
+So recommended starting example would be 
+
 ```
-./PROsurf --xml PROxml_CAFAna.xml --verbosity 3 --nthread 8 --grid 40 --binned --outfile chisurface_test_v1.dat
+./PROsurf --xml PROxml_CAFAna.xml --verbosity 2 --nthread 8 --grid 40 --binned --outfile chisurface_test_v1.csv
  ```
+This should take approx 2.2 minutes on a moderate CPU. PROfit is not expected to be the final plotting tool. C++ is poor at this compared to python so while there is some plotting outputs, we mainly expect them to be for quick checks and the "nice" plots will come from matplotlib/python notebooks. The outputs will be as follows
+* `PROplot_TTCV.pdf` Simple spectra of the CV prediction
+* `PROfit_surface.pdf` Simple 2D histogram plot showing the chi^2 surface
+* `chisurface_test_v1.csv` A simple CSV text file with three columns (whitespace seperated)  for log(Sin^22thetamumu), log(Dm^2), chi^2 to be used in plotting routines in python (e.g, the example we provide in `plotting_routines/PROfit_Contour_plotter.ipynb`)
+
+Going forward, once we finalize the HDF5 format for PROfit save/load, this will most likely be included in that rather than a text file.
+
+Then feel free to mix the XML with various differences in systematics and rerun. Bash scripts to run various combinations are currently how I use it, but we are looking to build a more robust set of executable for primary use cases.  
