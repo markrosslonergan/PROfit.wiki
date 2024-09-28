@@ -32,7 +32,56 @@ The `mode`, `detector`, `channel` and `subchannel` tags must not contains unders
 
 At this stage we have not defined what the variable is, or how to fill it from MC, this is just a bookeeping step to define exactly the binning and spectra we want to fill. Filling it is defined later when we get to the MCfile portion. 
 
+## The `model_rule` section (aka defining the physics model)
+This section is incomplete but allows for the 
+Similar to the channel and subchannel above, this section spells out the bookeeping of the model, but the physics itself is described elsewhere (currently in the `PROsc.c` class itself.)  
+
+```xml
+<model tag="3plus1">
+    <rule index="0" name="No Osc"/>
+    <rule index="1" name="Numu Dis"/>
+    <rule index="2" name="Nue App"/>
+</model>
+```
+The above tells us that in the model "3+1" we will have three possible rules, identified by the index's 0,1,2 and correspond to No Osc, NuMU appearance and NuApp. Mode index `0` should always correspond to no-effect and subchannels will default to this if none other are given.
+
 ## The `MCfile` section (aka where does out Monte Carlo go?)
+
+```xml
+<MCFile treename="events/selectedNu" filename="my_fake_numufile.root" scale = "1.0" maxevents="50000" pot="1"> 
+    <friend treename="events/multisimTree" filename="selmy_fake_numufile.roott"/>
+    <friend treename="events/multisigmaTree" filename="my_fake_numufile.root"/>
+     <branch
+         name                  = "recoE"
+         type                  = "double"
+         associated_subchannel = "nu_SBND_numu_cc"
+         oscillate             = "true"
+         model_rule            = "1"
+         true_param_name       = "trueE" 
+         true_L_name           = "trueL / 1000"
+         pdg_name              = "truePDG"
+         additional_weight     = "CC==1"
+         />
+</MCFile>
+
+<MCFile treename="events/selectedNu" filename="my_fake_nuefile.root" scale = "1.0" maxevents="50000" pot="1"> 
+    <friend treename="events/multisimTree" filename="my_fake_nuefile.root"/>
+    <friend treename="events/multisigmaTree" filename="my_fake_nuefile.root"/>
+     <branch
+         name                  = "recoE"
+         type                  = "double"
+         associated_subchannel = "nu_SBND_nue_nc"
+         oscillate             = "true"
+         model_rule            = "1"
+         true_param_name       = "trueE" 
+         true_L_name           = "trueL / 1000"
+         pdg_name              = "truePDG"
+         additional_weight     = "0.3"
+         />
+</MCFile>
+
+
+```
 
 
 # Making a quick sensitivity contour #
