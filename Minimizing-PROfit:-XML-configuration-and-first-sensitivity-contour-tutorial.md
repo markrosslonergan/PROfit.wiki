@@ -22,9 +22,11 @@ Everything that is user definable about the selection/spectra/systematics/binnin
     <subchannel name="cosmic" plotname="Cosmic" color = "#77DD90" />
 </channel>
 ```
-The above code configures a single mode (`nu`), two detectors (`SBND` and `ICARUS`), each with two channels (`numu` and `nue`). In reality there is no difference between modes and detectors other than human interpretation. Channels are physical observable reco spectra in a variable with a specified reco binning (given by `<bins>`) and true binning (given by `<truebins>`). The classic example is reconstructed neutrino energy for reco variable and `L/E` for true variable for an oscillation fit, but it could be anything. Binning in truth and reco can vary between different channels. 
+The above code configures a single mode (`nu`), two detectors (`SBND` and `ICARUS`), each with two channels (`numu` and `nue`). All channels (and the subchannels that make them up) are duplicated exactly for each detector and mode. 
 
-Each channel is made up of any number of `subchannels` which consist of truth level breakdowns of the prediction, broken down because we want to either (a) Have our model act differently on each subchannel, such as numu's and nue's oscillaating differently (b) Apply systematic differently to subchannels. The subchannels are a truth level definition and are not physical, we can't say if an even in data i from a particular subchannel, just the parent channel. When we want to do fits we collapse the subchannels, adding their events into a single channel spectra. By construction each subchannel in a given channel must have the same binning as each other in order to collapse correctly.
+In reality there is no difference between modes and detectors other than human interpretation. Channels are physical observable reco spectra in a variable with a specified reco binning (given by `<bins>`) and true binning (given by `<truebins>`). The classic example is reconstructed neutrino energy for reco variable and `L/E` for true variable for an oscillation fit, but it could be anything. Binning in truth and reco can vary between different channels. 
+
+Each channel is made up of any number of `subchannels` which consist of truth level breakdowns of the prediction, broken down because we want to either (a) Have our model act differently on each subchannel, such as numu's and nue's oscillating differently (b) Apply systematic differently to subchannels. The subchannels are a truth level definition and are not physical, we can't say if an even in data i from a particular subchannel, just the parent channel. When we want to do fits we collapse the subchannels, adding their events into a single channel spectra. By construction each subchannel in a given channel must have the same binning as each other in order to collapse correctly.
 
 In this example we have subchannels such as NC and CC events as well as a cosmic background category. 
 
@@ -86,7 +88,7 @@ The most important aspect is the `branch` tag with the following attributes
 * `true_param_name` :  The truth formula, again anything a TTreeFormula or TTree->Draw() can use.
 * `true_L_name` : Will make this more generic soon in regards any umber of truth variables, hard coded for L: baseline right now. Again a TTreeFormula enabled input.
 * `pdg_name` :  Not currently used, oscillated via model rules as described above. 
-* `additional_weight` : Can be a cut (defined as any TTreeFormula) or scaling to apply event by event.
+* `additional_weight` : Can be a cut (defined as any TTreeFormula) or scaling to apply event by event. eg `0.5*pot/sin(1+x)` if `pot` and `x` were branches in the TTree or Friended TTree.
 
 ## The `variation` section (aka defining systematics!)
 Any systematics that are in the allowlist are applied to all MCfiles. Currently will default to covariance method unless the "multisigma" is included in the name. This will change very soon and there will be a new attribute to explicitly tell it what methods to use (covariance V splined multisigma)
@@ -103,4 +105,25 @@ Can also be configured to use ALL systematics in the file, except ones on denyli
 </variation_list>
 ```
 
+The best way to do this is to have a defined set of systematics in the XML in `allowlist` that PROfit will run over. 
+
+Right now, if there is a `multisigma` the systematic is taken to be a spline. Otherwise a covariance. This is (rapidly) being fixed to be an attribute to the allowlist element. Will update when done. 
+
 # Making a quick sensitivity contour #
+For a first quick example we are going to use the `PROsurf` executable. This is a simple routine to make a NxN grid of numu disappearance chi^2 surface. 
+
+Its arguments are 
+```
+  -h,--help                   Print this help message and exit
+  -x,--xml TEXT               Input PROfit XML config.
+  -v,--verbosity ENUM         Verbosity Level [1-4].
+  -t,--nthread UINT           Number of threads [Default 1, but recommended to use more!]
+  -o,--outfile TEXT           If you want chisq to be dumped to text file, provide name
+  -g,--grid INT               Set grid size. If one dimension passed, grid assumed to be square, else rectangular
+  -b,--binned                 Do you want to weight event-by-event. [Default no, but for testing and rapid sens, I would use it]
+  -m,--max INT                Max number of events to run over [Default all, Also can be set in XML. Mainly for debugging]
+```
+So recommended example would be 
+```
+./PROsurf --xml PROxml_CAFAna.xml --verbosity 3 --nthread 8 --grid 40 --binned --outfile chisurface_test_v1.dat
+ ```
