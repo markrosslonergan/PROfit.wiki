@@ -88,6 +88,19 @@ The most important aspect is the `branch` tag with the following attributes
 * `pdg_name` :  Not currently used, oscillated via model rules as described above. 
 * `additional_weight` : Can be a cut (defined as any TTreeFormula) or scaling to apply event by event.
 
-
+## The `variation` section (aka defining systematics!)
+Any systematics that are in the allowlist are applied to all MCfiles. Currently will default to covariance method unless the "multisigma" is included in the name. This will change very soon and there will be a new attribute to explicitly tell it what methods to use (covariance V splined multisigma)
+```xml
+<variation_list>
+    <allowlist>expskin_Flux</allowlist>  
+    <allowlist>GENIEReWeight_SBN_v1_multisigma_ZExpA2CCQE</allowlist>
+</variation_list>
+```
+Can also be configured to use ALL systematics in the file, except ones on denylist. This is MUCH more dangerous, be careful. E.g
+```xml
+<variation_list>
+    <denylist>expskin_Flux</denylist>  
+</variation_list>
+```
 
 # Making a quick sensitivity contour #
