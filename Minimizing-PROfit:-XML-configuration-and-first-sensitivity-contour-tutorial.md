@@ -61,6 +61,7 @@ Here is a example snapshot of two MCFiles.
          true_param_name       = "trueE" 
          true_L_name           = "trueL / 1000"
          pdg_name              = "truePDG"
+         incl_systematics      = "true"
          additional_weight     = "CC==1"
          />
 </MCFile>
@@ -88,14 +89,15 @@ The most important aspect is the `branch` tag with the following attributes
 * `true_param_name` :  The truth formula, again anything a TTreeFormula or TTree->Draw() can use.
 * `true_L_name` : Will make this more generic soon in regards any umber of truth variables, hard coded for L: baseline right now. Again a TTreeFormula enabled input.
 * `pdg_name` :  Not currently used, oscillated via model rules as described above. 
+* `incl_systematics` : Whether this branch should look for systematic variations. This is true by default.
 * `additional_weight` : Can be a cut (defined as any TTreeFormula) or scaling to apply event by event. eg `0.5*pot/sin(1+x)` if `pot` and `x` were branches in the TTree or Friended TTree.
 
 ## The `variation` section (aka defining systematics!)
-Any systematics that are in the allowlist are applied to all MCfiles. Currently will default to covariance method unless the "multisigma" is included in the name. This will change very soon and there will be a new attribute to explicitly tell it what methods to use (covariance V splined multisigma)
+Any systematics that are in the allowlist are applied to all MCfiles. You must tell PROfit how to handle each systematic. Currently the options are "covariance" and "spline." In "covariance" mode a covariance matrix will be created using the universes provided for that systematic in the MCFile. This mode assumes the response for that systematic is linear, i.e., a 2 sigma shift would have twice the effect as a 1 sigma shift. In "spline" mode a cubic spline is created using the weights in the MCFile. "Spline" systematics can represent non-linear effects, but at the moment we do not account for correlations between "spline" systematics. "Spline" systematics will also have worse performance than "covariance" systematics, and so one should prefer "covariance" systematics unless there is a reason to expect a non-linear effect.
 ```xml
 <variation_list>
-    <allowlist>expskin_Flux</allowlist>  
-    <allowlist>GENIEReWeight_SBN_v1_multisigma_ZExpA2CCQE</allowlist>
+    <allowlist type="covariance">expskin_Flux</allowlist>  
+    <allowlist type="spline">GENIEReWeight_SBN_v1_multisigma_ZExpA2CCQE</allowlist>
 </variation_list>
 ```
 Can also be configured to use ALL systematics in the file, except ones on denylist. This is MUCH more dangerous, be careful. E.g
@@ -104,10 +106,6 @@ Can also be configured to use ALL systematics in the file, except ones on denyli
     <denylist>expskin_Flux</denylist>  
 </variation_list>
 ```
-
-The best way to do this is to have a defined set of systematics in the XML in `allowlist` that PROfit will run over. 
-
-Right now, if there is a `multisigma` the systematic is taken to be a spline. Otherwise a covariance. This is (rapidly) being fixed to be an attribute to the allowlist element. Will update when done. 
 
 # Making a quick sensitivity contour #
 For a first quick example we are going to use the `PROsurf` executable. This is a simple routine to make a NxN grid of numu disappearance chi^2 surface. 
