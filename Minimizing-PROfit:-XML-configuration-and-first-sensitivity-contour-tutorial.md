@@ -116,18 +116,27 @@ Its arguments are
   -x,--xml TEXT               Input PROfit XML config.
   -v,--verbosity ENUM         Verbosity Level [1-4].
   -t,--nthread UINT           Number of threads [Default 1, but recommended to use more!]
-  -o,--outfile TEXT           If you want chisq to be dumped to text file, provide name
+  -o,--outfile TEXT           If you want chisq to be dumped to text file, provide name. If filename ends in ".root" will save a TH2 to the root file.
   -g,--grid INT               Set grid size. If one dimension passed, grid assumed to be square, else rectangular
-  -b,--binned                 Do you want to weight event-by-event. [Default no, but for testing and rapid sens, I would use it]
+  -s, --stat-only             Make surface without systematics
+  --event-by-event            Do you want to weight event-by-event. [Default no]
   -m,--max INT                Max number of events to run over [Default all, Also can be set in XML. Mainly for debugging]
+  --logx, --linx              Logarithmic or linear x axis [Default log]
+  --logy, --liny              Logarithmic or linear y axis [Default log]
+  --xlo, --xhi, --xlims       Set limits for x axis. Can set both using --xlims, or lower and upper individually using --xlo and --xhi [Default xlo = 1e-4 and xhi = 1]
+  --ylo, --yhi, --ylims       Set limits for y axis. Can set both using --ylims, or lower and upper individually using --ylo and --yhi [Default xlo = 1e-2 and xhi = 1e2]
+  --xlabel, --ylabel          Labels for the x and y axes
+  --inject, --inject-systs    Inject signal or systematic shifts to the "data" you are fitting
+  --exclude-systs             Use all systematics from the xml except these
+  --syst-list                 Override list of systematics from the xml and use only these instead
 ```
 Global verbosity is as follows,  1: Error, 2: Warning, 3 Info, 4 Debug. But at the moment we are a bit loosey goosey applying it strictly. 
 So recommended starting example would be 
 
 ```
-./PROsurf --xml PROxml_CAFAna.xml --verbosity 2 --nthread 8 --grid 40 --binned --outfile chisurface_test_v1.csv
+./PROsurf --xml ICARUS_run2_numudis.xml --verbosity 2 --nthread 8 --grid 40 --outfile chisurface_test_v1.csv
  ```
-This should take approx 2.2 minutes on a moderate CPU. PROfit is not expected to be the final plotting tool. C++ is poor at this compared to python so while there is some plotting outputs, we mainly expect them to be for quick checks and the "nice" plots will come from matplotlib/python notebooks. The outputs will be as follows
+This should take several minutes on a moderate CPU. PROfit is not expected to be the final plotting tool. C++ is poor at this compared to python so while there is some plotting outputs, we mainly expect them to be for quick checks and the "nice" plots will come from matplotlib/python notebooks. The outputs will be as follows
 * `PROplot_TTCV.pdf` Simple spectra of the CV prediction
 * `PROfit_surface.pdf` Simple 2D histogram plot showing the chi^2 surface
 * `chisurface_test_v1.csv` A simple CSV text file with three columns (whitespace seperated)  for log(Sin^22thetamumu), log(Dm^2), chi^2 to be used in plotting routines in python (e.g, the example we provide in `plotting_routines/PROfit_Contour_plotter.ipynb`)
