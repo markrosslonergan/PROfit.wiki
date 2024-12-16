@@ -71,12 +71,16 @@ The default space we scan over has log axes on both x and y. This can be control
 
 ## Addtional Options
 
-`--event-by-event`
+By default PROsurf will use the true L/E bins defined in the xml to calculate oscillations. This provides a significant performance improvement over calculating an oscillation probability for each event individually. The flag `--event-by-event` will make PROsurf calculate oscillation probabilities for each event instead of using the true L/E bins. In principle, this is more accurate than binning in true L/E, but in practice, the difference is small for >100 true L/E bins.
 
-`--syst-list`
+The expected usage of PROfit is to use all the systematics listed in the `allowlist` of the xml. This can be overrided though. The option `--syst-list` for PROsurf allows fitting with a subset of the systematics in the xml. Note, this cannot be used to define new systematics, just restricting which systematics from the xml list are to be used for the fit. This option takes an arbitrary number of parameters (so long as they are all in the `allowlist` of the xml) and only those systematics given in this list are used for the fit.
 
-`--exclude-systs`
+Similar to the option above, the option `--exclude-systs` can be used to change which systematics are used in the fit. In this case, we are instead excluding systematics instead of including them. If `--exclude-systs` is used, all the systematics in the xml are used except those in this list. Similar to `--syst-list`, any number of paramters may be given with this option, but all systematics in the list must be in the xml. This option excludes `--syst-list`, so only one of these two options may be used for a given fit.
 
 `--inject`
 
 `--inject-systs`
+
+# Examples
+
+Todo
