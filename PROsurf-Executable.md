@@ -77,7 +77,7 @@ The expected usage of PROfit is to use all the systematics listed in the `allowl
 
 Similar to the option above, the option `--exclude-systs` can be used to change which systematics are used in the fit. In this case, we are instead excluding systematics instead of including them. If `--exclude-systs` is used, all the systematics in the xml are used except those in this list. Similar to `--syst-list`, any number of paramters may be given with this option, but all systematics in the list must be in the xml. This option excludes `--syst-list`, so only one of these two options may be used for a given fit.
 
-By default PROsurf will fit Asimov data assuming no oscillations. To make a sensitivity with an injected signal the `--inject` option can be used. `--inject` takes two values right now, the first being the deltam^2 value and the second being the sin^22theta_mumu value. *Note for developers*: We will need to update this once other models are being used.
+By default PROsurf will fit Asimov data assuming no oscillations. To make a sensitivity with an injected signal the `--inject` option can be used. `--inject` takes two values right now, the first being the sin^22theta_mumu value and the second being the deltam^2 value. *Note for developers*: We will need to update this once other models are being used.
 
 In addition to injecting a physics signal, we can inject systematic shifts for those systematics we have splines for. The option `--inject-systs` will do this and it takes an even number of arguments. For each pair of arguments the first is the name of the systematic to shift and the second is the value to shift by in sigma.
 
@@ -100,7 +100,7 @@ PROsurf -x myxml.xml -v 4
 
 Example 4: Inject a signal and make a surface with custom limits to calculate the allowed region excluding some systematics. Save the surface to a root file.
 ```
-PROsurf -x myxml.xml --xlims 1e-2 1 --ylo 1e-2 --inject 4.0 0.2 -o allowed_region_surface.root --exclude-systs piminus_Flux GENIEReWeight_SBN_v1_multisim_NormCCMEC
+PROsurf -x myxml.xml --xlims 1e-2 1 --ylo 1e-2 --inject 0.2 4.0 -o allowed_region_surface.root --exclude-systs piminus_Flux GENIEReWeight_SBN_v1_multisim_NormCCMEC
 ```
 
 Example 5: Shift 2 systematics and use the resulting spectrum to make a surface save to a text file.
