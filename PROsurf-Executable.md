@@ -77,9 +77,9 @@ The expected usage of PROfit is to use all the systematics listed in the `allowl
 
 Similar to the option above, the option `--exclude-systs` can be used to change which systematics are used in the fit. In this case, we are instead excluding systematics instead of including them. If `--exclude-systs` is used, all the systematics in the xml are used except those in this list. Similar to `--syst-list`, any number of paramters may be given with this option, but all systematics in the list must be in the xml. This option excludes `--syst-list`, so only one of these two options may be used for a given fit.
 
-`--inject`
+By default PROsurf will fit Asimov data assuming no oscillations. To make a sensitivity with an injected signal the `--inject` option can be used. `--inject` takes two values right now, the first being the deltam^2 value and the second being the sin^22theta_mumu value. *Note for developers*: We will need to update this once other models are being used.
 
-`--inject-systs`
+In addition to injecting a physics signal, we can inject systematic shifts for those systematics we have splines for. The option `--inject-systs` will do this and it takes an even number of arguments. For each pair of arguments the first is the name of the systematic to shift and the second is the value to shift by in sigma.
 
 # Examples
 
