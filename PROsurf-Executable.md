@@ -83,4 +83,32 @@ In addition to injecting a physics signal, we can inject systematic shifts for t
 
 # Examples
 
-Todo
+Example 1: Stats only surface on a 100x100 grid with default limits and using event-by-event oscillations.
+```
+PROsurf -x myxml.xml -g 100 -s --event-by-event
+```
+
+Example 2: Stat+syst surface using all systematics in the xml on a 50x70 grid with lower x limit of 1e-2 (default limits otherwise) and using L/E bins for oscillations.
+```
+PROsurf -x myxml.xml -g 50 70 --xlo 1e-2
+```
+
+Example 3: Run a default fit, but with DEBUG verbosity. (NOTE: This will print out a lot of info which is not useful for physics.)
+```
+PROsurf -x myxml.xml -v 4
+```
+
+Example 4: Inject a signal and make a surface with custom limits to calculate the allowed region excluding some systematics. Save the surface to a root file.
+```
+PROsurf -x myxml.xml --xlims 1e-2 1 --ylo 1e-2 --inject 4.0 0.2 -o allowed_region_surface.root --exclude-systs piminus_Flux GENIEReWeight_SBN_v1_multisim_NormCCMEC
+```
+
+Example 5: Shift 2 systematics and use the resulting spectrum to make a surface save to a text file.
+```
+PROsurf -x myxml.xml --inject-systs GENIEReWeight_SBN_v1_multisigma_RPA_CCQE -0.1 GENIEReWeight_SBN_v1_multisigma_NormCCMEC 0.8 -o shifted_rpa_normccmec.txt
+```
+
+Example 6: Fit only a single systematic.
+```
+PROsurf -x myxml.xml --syst-list piplus_Flux
+```
