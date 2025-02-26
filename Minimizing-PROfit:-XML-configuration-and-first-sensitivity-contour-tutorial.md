@@ -35,14 +35,27 @@ The `mode`, `detector`, `channel` and `subchannel` tags must not contains unders
 At this stage we have not defined what the variable is, or how to fill it from MC, this is just a bookeeping step to define exactly the binning and spectra we want to fill. Filling it is defined later when we get to the MCfile portion. 
 
 ## The `model_rule` section (aka defining the physics model)
-This section is incomplete but allows for the definition of all physics "rules" that should be applied to any given subchannel defined above. Similar to the channel and subchannel above, this section spells out the bookeeping of the model, but the physics itself is described elsewhere (currently in the `PROsc.c` class itself.)  
+This section is incomplete but allows for the definition of all physics "rules" that should be applied to any given subchannel defined above. Similar to the channel and subchannel above, this section spells out the bookeeping of the model, but the physics itself is described elsewhere (currently in the `PROmodel.h` class itself.)  
 
 ```xml
-<model tag="3plus1">
+<model tag="numudis">
+    <rule index="0" name="No Osc"/>
+    <rule index="1" name="Numu Dis"/>
+</model>
+
+
+<model tag="nueapp">
+    <rule index="0" name="No Osc"/>
+    <rule index="1" name="Nue App"/>
+</model>
+
+<model tag="3+1">
     <rule index="0" name="No Osc"/>
     <rule index="1" name="Numu Dis"/>
     <rule index="2" name="Nue App"/>
+    <rule index="3" name="Nue Dis"/>
 </model>
+
 ```
 The above tells us that in the model "3+1" we will have three possible rules, identified by the index's 0,1,2 and correspond to No Osc, NuMU appearance and NuApp. Mode index `0` should always correspond to no-effect and subchannels will default to this if none other are given.
 
