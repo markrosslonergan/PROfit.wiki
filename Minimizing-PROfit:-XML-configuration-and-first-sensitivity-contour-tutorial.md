@@ -83,13 +83,13 @@ Here is a example snapshot of two MCFiles.
     <friend treename="events/multisimTree" />
     <friend treename="events/multisigmaTree"/>
      <branch
-         associated_subchannel = "nu_SBND_nue_nc"
+         associated_subchannel = "nu_SBND_nue_cc"
          name                  = "recoE"
          model_rule            = "2"
          true_param_name       = "trueE" 
          true_L_name           = "trueL / 1000"
          pdg_name              = "truePDG"
-         additional_weight     = "(CC!=1)*0.3"
+         additional_weight     = "(CC==1)*0.3"
          />
 </MCFile>
 ```
