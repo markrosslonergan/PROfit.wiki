@@ -64,9 +64,9 @@ This is the most important, but complex XML element. It explains what, where and
 Here is a example snapshot of two MCFiles. 
 
 ```xml
-<MCFile treename="events/selectedNu" filename="my_fake_numufile.root" scale = "1.0" maxevents="50000" pot="1"> 
-    <friend treename="events/multisimTree" filename="selmy_fake_numufile.roott"/>
-    <friend treename="events/multisigmaTree" filename="my_fake_numufile.root"/>
+<MCFile treename="events/selectedNu" filename="my_fake_numufile.root" scale = "1.0" pot="6.6e20"> 
+    <friend treename="events/multisimTree" />
+    <friend treename="events/multisigmaTree" />
      <branch
          associated_subchannel = "nu_SBND_numu_cc"
          name                  = "recoE"
@@ -79,17 +79,17 @@ Here is a example snapshot of two MCFiles.
          />
 </MCFile>
 
-<MCFile treename="events/selectedNu" filename="my_fake_nuefile.root" scale = "1.0" maxevents="50000" pot="1"> 
-    <friend treename="events/multisimTree" filename="my_fake_nuefile.root"/>
-    <friend treename="events/multisigmaTree" filename="my_fake_nuefile.root"/>
+<MCFile treename="events/selectedNu" filename="input.filelist" scale = "1.0" pot="6.6e20"> 
+    <friend treename="events/multisimTree" />
+    <friend treename="events/multisigmaTree"/>
      <branch
          associated_subchannel = "nu_SBND_nue_nc"
          name                  = "recoE"
-         model_rule            = "1"
+         model_rule            = "2"
          true_param_name       = "trueE" 
          true_L_name           = "trueL / 1000"
          pdg_name              = "truePDG"
-         additional_weight     = "0.3"
+         additional_weight     = "(CC!=1)*0.3"
          />
 </MCFile>
 ```
