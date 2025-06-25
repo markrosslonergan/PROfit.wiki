@@ -167,8 +167,21 @@ Lets take that last injected signal as an example. We will use Poisson throws at
 
 `PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o RPA1CCMEC2_rand --seed 404 -n 8 --inject 10. 0.3 --poisson-throw  --inject-systs RPA_CCQE 1.0 NormCCMEC -2.0  --log fit.log profile`
 
-The outputs from a full `profile` are as follows
-* 
+Take a look at all your outputs. First lets look at (a subcset) the `MYTAG_RPA1CCMEC2_rand_PROfile.pdf`
+
+<img src="https://github.com/user-attachments/assets/c4cfa3b7-7e7a-4cae-aacf-e381ee9fdeeb" width="1100"/>
+
+In all of these we show 1 parameter at a time (either physics or nuisance) and profile over remaining. The top row shows the physics parameters and delta chi^2 after profiling over all others. First 2 (blue) are over whole range, and next 2 (purple) are zoomed in to approx 1 sigma. For this example we injected a strong signal so we easily see the signal injected. Note the x-axis here is log scale. 
+The remaining show each nuisance/spline parameters. The dashed red is the prior error (by definition 1 sigma gaussian) and the black shows the postfit profiled delta chi^2. You can see the +1 sigma `RPA_CCQE` injection has a bit effect, but we fit well to the new injected value. You will see that injected -2.0 sigma `NormCCMEC` was partly covered but out BF here is closer to -1, but the `SBNDNorm` has also been shifted lower. This shows they are very correlated, and its easier to achieve the same good fit result by lowering both a little compared to `NormCCMEC` by 2 sigma. 
+
+Often we only care about the new +/- 1 sigma error bars and not the full deltachi^2 surface this can be shown in `MYTAG_RPA1CCMEC2_rand_PROfile_1sigma.pdf`
+
+<img src="https://github.com/user-attachments/assets/875018bf-6106-4bf4-8434-22ec6e5898da" width="800"/>
+
+Here red star is injected point. Black is best fit
+
+
+
 
 
 
