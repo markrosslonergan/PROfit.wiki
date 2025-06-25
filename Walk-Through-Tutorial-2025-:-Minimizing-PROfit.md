@@ -298,13 +298,7 @@ This exact info is also saved in a root TTree inside `MYTAG_surfv1_surf.root`.
 
 This file can be used to load the exact surface into your plotting routine of choice. We stress this: root is not great at making pretty contour plots. We intend for PROfit to give you the surface data, not to be the final plotting software. We do however give some low level plots, and some python `matplotlib` plotting routines as examples. One of these is inside `MYTAG_surfv1_surface.pdf` and shown below
 
-<img src="https://[github.com/user-attachments/assets/875018bf-6106-4bf4-8434-22ec6e5898da](https://github.com/user-attachments/assets/9122f1d6-2b97-46ba-bea9-faad3971d0b1)" width="800"/>
-
-
-
-
-
-
+<img src="https://github.com/user-attachments/assets/9122f1d6-2b97-46ba-bea9-faad3971d0b1" width="600"/>
 
 
 
