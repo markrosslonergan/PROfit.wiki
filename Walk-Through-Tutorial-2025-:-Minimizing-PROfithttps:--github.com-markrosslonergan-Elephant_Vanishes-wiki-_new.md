@@ -212,11 +212,32 @@ If you want to get the exact values of the global best fit take a look inside yo
  298 3 main || ################################################
 ```
 
-
-
 Try injecting various signals and systematic yourself and seeing the resulting fit! If you don't inject any signal or spline shift, you will see the expected uncertainty band reduction for your expected sensitivity. 
 
+### A note on configurable fitting parameters
 
+PROfit contains two separate levels of fitting parameters. 
+1. Global fitting: Find the full global best fit. This is only done once and we want to make sure we have the BF correct. Uses better, but slower, configuration
+2. Local fitting: Using the global as seed, this is a quicker, but not as accurate, set of parameters for profiling/surface plotting.
+
+All of these can be manually configured using 
+`--fit-options PARAM VALUE` or `--scan-fit-options PARAM VALUE` for global and local fitting parameters respectively. 
+
+The exact parameters and their meaning can be found [Here](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/L%E2%80%90BFGS%E2%80%90B-Optimizer-Parameter-Descriptions) for LBFGSB and below for internal PROfit variables
+1. `n_multistart` : How many initial random points do we check, sampled by a latin-hypercube to guarantee random but no clumping. 
+2. `n_swarm_particles` : How many of the above multistart points to release as an individual particle  in the particle swarm (taking the best of the resulting chi^2 of above).
+3. `n_swarm_iterations` : How many iterations/steps to move each particle
+4. `n_localfit` : Take the best resulting `n_localfit` particles from above, and perform a full L-BFGS-B fit. 
+5. `n_max_local_retries` : If the fit fails, how many times to retry. Returns best obtained value after. 
+
+
+If you don't want to both with manually tweaking we do have three presets 
+1. `--preset good`  (default good values)
+2. `--preset fast`  (faster but not as accurate)  
+3. `--preset overkill`  (Much better but slower)
+
+The defaults for these are given below, for both the local (scan) and global fits
+<img src="https://github.com/user-attachments/assets/2301afaa-f0a3-4597-a522-01469b219b84" width="700"/>
 
 
 
