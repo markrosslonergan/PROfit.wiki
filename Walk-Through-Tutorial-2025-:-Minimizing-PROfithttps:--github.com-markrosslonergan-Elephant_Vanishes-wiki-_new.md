@@ -178,8 +178,43 @@ Often we only care about the new +/- 1 sigma error bars and not the full deltach
 
 <img src="https://github.com/user-attachments/assets/875018bf-6106-4bf4-8434-22ec6e5898da" width="800"/>
 
-Here red star is injected point. Black is best fit
+Here red star is injected point. Black is best fit point and blue is the initial seed.  This gives you a quick glance at how things are being constrained as all nuisance variables are initially defined to have +/-1sigma error by construction pre-fit. Note this is strictly less info as the PROfile plot shown above. 
 
+To get an idea of how the whole fit is, we can take a look at `MYTAG_RPA1CCMEC2_rand_PROfile_hists.pdf`
+
+<img src="https://github.com/user-attachments/assets/1c0211c8-4543-4004-a894-355b99bd2e99" width="700"/>
+
+which shows us a lot of interesting information. It contains the pre-fit error bars and pre-fit CV in blue/gray as well as the post fit CV and error bars in Red. The ratio below is the fake-data to post-fit showing you at a glance how good the resulting fit is.
+
+If you want to get the exact values of the global best fit take a look inside your fit.log file. You should find a table outlining the details like below
+
+```
+ 278 3 main || ################################################
+ 279 3 main || ########### Global Best Fit Results ############
+ 280 3 main || ################################################
+ 281 3 main || Global Best Fit chi^2: 15.116
+ 282 3 main || at paramters:
+ 283 3 main || #Deltam^{2}  :  1.00376
+ 284 3 main || sin^{2}2#theta_{#mu#mu}  :  -0.48838
+ 285 3 main || GENIEReWeight_SBN_v1_multisigma_CoulombCCQE  :  -0.023345
+ 286 3 main || GENIEReWeight_SBN_v1_multisigma_FrCEx_N  :  0.272588
+ 287 3 main || GENIEReWeight_SBN_v1_multisigma_FrCEx_pi  :  -0.152608
+ 288 3 main || GENIEReWeight_SBN_v1_multisigma_MaCCRES  :  -0.483774
+ 289 3 main || GENIEReWeight_SBN_v1_multisigma_MvCCRES  :  -0.388772
+ 290 3 main || GENIEReWeight_SBN_v1_multisigma_NormCCMEC  :  -0.695212
+ 291 3 main || GENIEReWeight_SBN_v1_multisigma_RPA_CCQE  :  0.861459
+ 292 3 main || GENIEReWeight_SBN_v1_multisigma_ZExpA1CCQE  :  0.217941
+ 293 3 main || GENIEReWeight_SBN_v1_multisigma_ZExpA2CCQE  :  0.0516219
+ 294 3 main || GENIEReWeight_SBN_v1_multisigma_ZExpA3CCQE  :  0.0673006
+ 295 3 main || GENIEReWeight_SBN_v1_multisigma_ZExpA4CCQE  :  -0.00862379
+ 296 3 main || nu_ICARUS:0.02  :  -0.50994
+ 297 3 main || nu_SBND:0.02  :  0.366634
+ 298 3 main || ################################################
+```
+
+
+
+Try injecting various signals and systematic yourself and seeing the resulting fit! If you don't inject any signal or spline shift, you will see the expected uncertainty band reduction for your expected sensitivity. 
 
 
 
