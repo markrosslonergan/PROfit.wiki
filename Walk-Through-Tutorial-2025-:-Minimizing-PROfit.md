@@ -139,6 +139,40 @@ You can also inject systematic shifts. E.g in this example we shift the `RPA_CCQ
 
 `PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o RPA1CCMEC2 --inject 10. 0.3  --inject-systs RPA_CCQE 1.0 NormCCMEC -2.0 plot `
 
+This fake data now includes both a systematic shift as well as a injected signal: 
+
+<img src="https://github.com/user-attachments/assets/8593c0d1-6fb0-41fa-b1fb-e973462a1c0e" width="600"/>
+
+### Additional ways to modify or inject fake-data
+We can also add the following for additional tweaks. This applies for both subcommand `plot` and those to follow:
+* `--poisson-throw` (Add a random Poisson Throw after injection and syst shifts)
+* `--scale` (e.g `--scale SBND 0.2` Scale channels that match SBND by 0.2)
+* `--shapeonly` (Shape only analysis)
+* `--rateonly` (Rate only analysis, i.e 1 Bin norm)
+
+Ok, so we can make spectra and inject signals. Lets perform a fit. 
+
+## Subcommand: `profile`
+```
+Perform a full global fit, as well as profiled results for all physics params and splines
+Usage: PROfit profile [OPTIONS]
+
+Options:
+  -h,--help                   Print this help message and exit
+  --syst-only                 Profile over nuisance parameters only
+  --mcmc-prefit               Use MCMC to sample the systematic priors for the pre-fit error band.
+```
+
+Lets take that last injected signal as an example. We will use Poisson throws at the end, so to make it reproducible lets fix the random number seed with `--seed 404`. Lets also introduce the idea of multi-threading, as we are now going to be performing a full fit. Most fitting code is already threaded in PROfit, and you can use `-n` or `--nthread INT` to speed up your studies. Lets do that now, I will use 16 threads but tailor to your situation:
+
+`PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o RPA1CCMEC2_rand --seed 404 -n 8 --inject 10. 0.3 --poisson-throw  --inject-systs RPA_CCQE 1.0 NormCCMEC -2.0  --log fit.log profile`
+
+The outputs from a full `profile` are as follows
+* 
+
+
+
+ 
 
 
 
