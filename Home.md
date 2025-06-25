@@ -1,7 +1,4 @@
-Welcome to the PROfit wiki!
-
-# Pages
-Start here! 
+Welcome to the PROfit wiki! We will be building up a more comprehensive set of documentation here over the coming weeks. 
 
 Instructions to install: [Installation](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/General-Installation-Guide)
 
