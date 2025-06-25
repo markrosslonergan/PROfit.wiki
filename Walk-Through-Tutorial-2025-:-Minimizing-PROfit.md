@@ -391,5 +391,18 @@ The resulting image is as follows.
 <img src="https://github.com/user-attachments/assets/3c153af9-e4ec-49b5-a65d-56f0cd4b9b5f" width="800"/>
 
 
+We can also do a signal injection study, in the same vein, but zoom in on the region of interest. For example a 10 eV^2 sterile with a few options. See if you can tell what these commands do, run some similar and modify the python script to plot successfully. 
+
+```
+PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o inject1 --inject 10 0.2 --seed 404  -n 16 --log surf1.log surface -g 60 --xlo 0.01 --ylo 1
+PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o inject2 --inject 10 0.2 --seed 404 --syst-list expskin_Flux RPA_CCQE SBNDNorm MaCCRES  -n 16 --log surf2.log surface -g 60 --xlo 0.01 --ylo 1
+PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o inject3 --inject 10 0.2 --seed 404 --statonly -n 16 --log surf3.log surface -g 60 --xlo 0.01 --ylo 1
+```
+
+This results in something like this. Note we made quite a strong signal, so probably could have run a more zoomed in/denser grid!
+
+<img src="https://github.com/user-attachments/assets/a017ca63-a0c2-45c2-b94c-8129f7308fd5" width="800"/>
+
+
 
 
