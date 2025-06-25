@@ -1,5 +1,5 @@
 # Introduction 
-This tutorial assumes that you are relatively familiar with the v1.0.x style XML configuration files. If not please read up on the basics at [XML tutorial](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/Minimizing-PROfit:-XML-configuration-and-first-sensitivity-contour-tutorial) before starting to work though this document. 
+This tutorial assumes that you are relatively familiar with the v1.0.x style XML configuration files. If not please read up on the basics at [XML tutorial](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/Minimizing-PROfit:-XML-configuration) before starting to work though this document. 
 
 The purpose of this walk though is to show the commands and output for a variety of different combinations and studies currently possible in PROfit. 
 
