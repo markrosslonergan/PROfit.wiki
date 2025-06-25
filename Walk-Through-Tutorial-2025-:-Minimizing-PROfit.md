@@ -73,7 +73,7 @@ Subcommands:
   protest                     Testing ground for rapid quick tests.
 ```
 
-I will now go though the SUBCOMMANDS one by one outlining their usage and outputs. 
+Take a look at the subcommands at the end. This are all the individual options/things PROfit can do. I will now go though the SUBCOMMANDS one by one outlining their usage and outputs. 
 
 
 ## Subcommand: `process`
