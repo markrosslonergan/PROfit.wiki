@@ -288,7 +288,21 @@ For the most part these are intuitive enough and deal with the ranges and limits
 
 ```PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o surfv1 --seed 404 -n 64 --log surf.log surface -g 60```
 
- 
+ We have a few outputs. Again in the surf.log you will get info on the global best fit in text form.  But we also have a simple txt file output of the entire grid scanned `MYTAG_surfv1_surface.txt`. This will give you the delta chi^2 at each point scanned, as well as all the best-fit nuisance parameters at each point. E.g in this case, for the point (-0.8,1.6) the delta chi was 2.11783 and the 15 nuisence parameters had the following BF points:
+
+```
+  xval yval chi2 p0 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14
+-0.8 1.6 2.11783 1.6 -0.8 0.0053304 0.118631 0.0811355 0.206839 0.149104 0.293632 0.0245438 -0.486896 -0.094708 0.115972 0.0472525 0.111157 0.0118355
+```
+This exact info is also saved in a root TTree inside `MYTAG_surfv1_surf.root`. 
+
+This file can be used to load the exact surface into your plotting routine of choice. We stress this: root is not great at making pretty contour plots. We intend for PROfit to give you the surface data, not to be the final plotting software. We do however give some low level plots, and some python `matplotlib` plotting routines as examples. One of these is inside `MYTAG_surfv1_surface.pdf` and shown below
+
+<img src="https://[github.com/user-attachments/assets/875018bf-6106-4bf4-8434-22ec6e5898da](https://github.com/user-attachments/assets/9122f1d6-2b97-46ba-bea9-faad3971d0b1)" width="800"/>
+
+
+
+
 
 
 
