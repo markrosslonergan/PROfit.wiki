@@ -20,7 +20,7 @@ or longform
 
 `PROfit --xml my_xml_name.xml --tag my_tag  SUBCOMMAND`
 
-Where the SUBCOMMAND is further instructions as to what to actually perform. The allowed subcommands can be found with `PROfit --help` along with other useful information:
+The XML defines the entire analysis, MC files, channels, subchannels ..etc.. and the `tag` is just a user defined, human readable tag to keep track of which particular study/analysis that you are working on. The SUBCOMMAND is further instructions as to what to actually perform. The allowed subcommands can be found with `PROfit --help` along with other useful information, lets look at this now:
 
 ```
 PROfit: a PROfessional, PROductive fitting and oscillation framework. Together let's minimize PROfit!
