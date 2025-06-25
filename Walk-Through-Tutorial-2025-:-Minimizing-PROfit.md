@@ -300,5 +300,96 @@ This file can be used to load the exact surface into your plotting routine of ch
 
 <img src="https://github.com/user-attachments/assets/9122f1d6-2b97-46ba-bea9-faad3971d0b1" width="600"/>
 
+Lets repeat this where we exclude an important systematic, say RPA. 
+
+```PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o surfv2_norpa --seed 404 --exclude-systs RPA_CCQE -n 64 --log surf.log surface -g 60```
+
+and one where we ONLY use `RPA` and `expskin_Flux` for example
+
+```PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o surfv3_onlyrpa --seed 404 --syst-list expskin_Flux RPA_CCQE -n 64 --log surf.log surface -g 60```
+
+We now have three separate contour files. `MYTAG_surfv1_surface.txt`, `MYTAG_surfv2_norpa_surface.txt` and `MYTAG_surfv3_onlyrpa_surface.txt`. Here is a quick matplotlib example of making these into pretty contour plots! You will only need `pip install numpy pandas matplotlib scipy`.
+
+
+
+```python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy.interpolate import RegularGridInterpolator
+from matplotlib.lines import Line2D
+
+fig, ax = plt.subplots(figsize=(7, 7), dpi=150)
+ax.set(xscale='log', yscale='log')
+ax.set_xlabel(r'$\sin^2 2 \theta_{\mu \mu}$', fontsize=20)
+ax.set_ylabel(r'$\Delta m_{41}^2$ [eV$^2$]', fontsize=20)
+
+# === Define your inputs ===
+file_list = [
+    "MYTAG_surfv1_surface.txt",
+    "MYTAG_surfv2_norpa_surface.txt",
+    "MYTAG_surfv3_onlyrpa_surface.txt"
+]
+
+labels = [
+    r"$90\%$ CL (SBN+ICARUS)",
+    r"No RPA CCQE",
+    r"Only RPA_CCQE and expskin_Flux"
+]
+
+colors = ['red','blue','lightgreen']
+
+legend_proxies = []
+
+# === Loop over files ===
+for file, label, color in zip(file_list, labels, colors):
+    # Detect header
+    with open(file) as f:
+        for i, line in enumerate(f):
+            if line.strip().startswith("xval"):
+                data_start = i + 1
+                headers = line.strip().split()
+                break
+
+    # Read data
+    data = np.loadtxt(file, skiprows=data_start)
+    df = pd.DataFrame(data, columns=headers)
+
+    # Extract and prepare grid
+    x, y, z = df['xval'], df['yval'], df['chi2']
+    min_chi = z.min()
+    sig = df.pivot(index='xval', columns='yval', values='chi2').to_numpy()
+
+    xi = np.linspace(x.min(), x.max(), len(np.unique(x)))
+    yi = np.linspace(y.min(), y.max(), len(np.unique(y)))
+    interp = RegularGridInterpolator((xi, yi), sig - min_chi, method='pchip')
+
+    # Interpolation mesh
+    N = 125
+    xg = np.linspace(xi.min(), xi.max(), N)
+    yg = np.linspace(yi.min(), yi.max(), N)
+    xg_mesh, yg_mesh = np.meshgrid(xg, yg)
+    zg = interp((xg_mesh, yg_mesh))
+
+    # Plot contour at Δχ² = 1.6
+    level = [1.6]
+    ax.contour(10**xg, 10**yg, zg, levels=level, colors=[color], linewidths=2)
+
+    # Save proxy for legend
+    legend_proxies.append(Line2D([0], [0], color=color, lw=2))
+
+# === Finalize plot ===
+ax.legend(legend_proxies, labels, fontsize=16, loc='lower left').get_frame().set_linewidth(0.0)
+ax.set_xlim(1e-2, 1)
+ax.set_ylim(1e-2, 100)
+plt.tight_layout()
+plt.show()
+```
+
+The resulting image is as follows. 
+
+<img src="https://github.com/user-attachments/assets/3c153af9-e4ec-49b5-a65d-56f0cd4b9b5f" width="800"/>
+
+
 
 
