@@ -5,7 +5,7 @@ The purpose of this walk though is to show the commands and output for a variety
 
 Note: This walk-through has been developed and tested on **v1.0.3 PROfit release**. We will update accordingly. 
 
-The primary XML we will be using is called `PROfit_WalkThough_June2025.xml`. It points to two simple SBND files and 2 simple ICARUS files for a simple numu disappearance only analysis. Take a look at the XML and see if you understand the systematics being used. 
+The primary XML we will be using is called `PROfit_WalkThough_June2025.xml`. It points to two simple SBND files and 2 simple ICARUS files for a simple numu disappearance only analysis. Take a look at the XML and see if you understand the systematics being used. Note the files are simple test files and not real physics for the most part!
 
 The files, filelists and XML can be are found:
 1. SBND gpvms: `/exp/sbnd/data/users/markross/PROfit_Data/Tutorial2025`
