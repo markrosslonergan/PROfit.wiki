@@ -106,3 +106,7 @@ Options:
   --with-splines              Include graphs of splines in output.
   --area-norm                 Make area normalized histograms.
 ```
+
+
+
+
