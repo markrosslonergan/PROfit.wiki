@@ -246,6 +246,47 @@ The defaults for these are given below, for both the local (scan) and global fit
 <img src="https://github.com/user-attachments/assets/2301afaa-f0a3-4597-a522-01469b219b84" width="700"/>
 
 
+## Subcommand: `profile`
+Building a surface scan is very similar to the profile above in terms of the internal structure, fixing (now two) physics parameters one for X axis and one for Y axis, and at each point profiling over all other nuisance parameters. 
+```
+Make a 2D surface scan of two physics parameters, profiling over all others.
+Usage: PROfit surface [OPTIONS]
+
+Options:
+  -h,--help                   Print this help message and exit
+  -g,--grid INT [40]          Set grid size. If one dimension passed, grid assumed to be square, else rectangular
+  --xvar TEXT [sinsq2thmm]    Name of variable to put on x-axis
+  --yvar TEXT [dmsq]          Name of variable to put on x-axis
+  --xlims [FLOAT,FLOAT] Excludes: --xlo --xhi
+                              Limits for x-axis
+  --ylims [FLOAT,FLOAT] Excludes: --ylo --yhi
+                              Limits for y-axis
+  --xlo FLOAT [0.0001]  Excludes: --xlims
+                              Lower limit for x-axis
+  --xhi FLOAT [1]  Excludes: --xlims
+                              Upper limit for x-axis
+  --ylo FLOAT [0.01]  Excludes: --ylims
+                              Lower limit for y-axis
+  --yhi FLOAT [100]  Excludes: --ylims
+                              Upper limit for y-axis
+  --xlabel TEXT               X-axis label
+  --ylabel TEXT               Y-axis label
+  --logx,--linx{false}        Specify if x-axis is logarithmic or linear (default log)
+  --logy,--liny{false}        Specify if y-axis is logarithmic or linear (default log)
+  --brazil-band               Run 1000 throws of stats+systs and draw 1 sigma and 2 sigma Brazil bands
+  --stat-throws Needs: --brazil-band
+                              Only do stat throws for the Brazil band
+  --single-throw Needs: --brazil-band
+                              Only run a single iteration of the Brazil band
+  --only-throw Needs: --brazil-band
+                              Only run Brazil band throws and not the nominal surface
+  --from-many TEXT ... Needs: --brazil-band
+                              Make Brazil band from many provided throws
+```
+
+For the most part these are intuitive enough and deal with the ranges and limits for the two physics parameters. Everything you have learnt above about injecting fake data and spline shifts applies also here. Lets first do a simple Asimov sensitivity study, i.e inject no signal and assume we observe the expected CV. The only new option here will be `-g 60` which says I want to do a 60x60 grid. You can give rectangular grid values also. Note that here we are doing 3600 fits, each one with many particle swarms and L-BFGS-B minimizations over all nuisance parameters, so this can be slow. However, with multi-threading and a reasonable gridsize/limits you can iterate to a quick but sufficient processing time. 
+
+```PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o surfv1 --seed 404 -n 64 --log surf.log surface -g 60```
 
  
 
