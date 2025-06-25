@@ -1,7 +1,7 @@
-Welcome to the Elephant_Vanishes wiki!
+Welcome to the PROfit wiki!
 
 # Pages
 
-Tutorial: [link](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/Minimizing-PROfit:-XML-configuration-and-first-sensitivity-contour-tutorial)
+How to read/use PRofit XMLs Tutorial: [XML Tutorial](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/Minimizing-PROfit:-XML-configuration)
 
-PROsurf: [link](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/PROsurf-Executable)
+Walk-though Tutorial on PROfit featrues: [Tutorial2025](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/Minimizing-PROfit:-XML-configuration)
