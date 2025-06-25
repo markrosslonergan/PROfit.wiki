@@ -246,7 +246,7 @@ The defaults for these are given below, for both the local (scan) and global fit
 <img src="https://github.com/user-attachments/assets/2301afaa-f0a3-4597-a522-01469b219b84" width="700"/>
 
 
-## Subcommand: `profile`
+## Subcommand: `surface`
 Building a surface scan is very similar to the profile above in terms of the internal structure, fixing (now two) physics parameters one for X axis and one for Y axis, and at each point profiling over all other nuisance parameters. 
 ```
 Make a 2D surface scan of two physics parameters, profiling over all others.
@@ -390,6 +390,8 @@ The resulting image is as follows.
 
 <img src="https://github.com/user-attachments/assets/3c153af9-e4ec-49b5-a65d-56f0cd4b9b5f" width="800"/>
 
+
+Note that we do plan on integrating this more into PROfit directly. Especially if you use the python bindings this is trivial. 
 
 We can also do a signal injection study, in the same vein, but zoom in on the region of interest. For example a 10 eV^2 sterile with a few options. See if you can tell what these commands do, run some similar and modify the python script to plot successfully. 
 
