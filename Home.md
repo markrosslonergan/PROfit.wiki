@@ -1,6 +1,7 @@
 Welcome to the PROfit wiki!
 
 # Pages
+Start here! 
 
 How to read/use PRofit XMLs Tutorial: [XML Tutorial](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/Minimizing-PROfit:-XML-configuration)
 
