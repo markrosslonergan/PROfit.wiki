@@ -79,7 +79,7 @@ Take a look at the subcommands at the end. This are all the individual options/t
 ## Subcommand: `process`
 `process` has no additional options or flags. 
 
-`process` is the subcommand used to process all input MC and data root files as defined in the xml, and serialize into a small lightweight binary files. This is true for all CV montecarlo as well as systematics needed to form all covariance and splines for the given binning as defined in the xml. 
+`process` is the subcommand used to process all input MC and data root files as defined in the xml, and serialize into a small lightweight binary files. We don't want to read from root files more than necessary (once!). This is true for all CV montecarlo as well as systematics needed to form all covariance and splines for the given binning as defined in the xml. 
 
 Once process has been run once, and binary files produced, they are used instead of directly loading the root files in **all future subcommands that share the same `tag`** . This is indeed the point of a `--tag`, to indicate a single processing of the root files into serialized binary files. 
 
