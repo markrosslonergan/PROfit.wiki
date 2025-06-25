@@ -81,7 +81,7 @@ Once process has been run once, and binary files produced, they are used instead
 
 `PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG --log mylog.log process`
 
-the expected output is two binary files 
+For this exact test tutorial file, this takes about 40 seconds, but only has to be ran once. the expected output is two binary files 
 
 `MYTAG_prop.bin  MYTAG_syst.bin`
 
@@ -106,6 +106,40 @@ Options:
   --with-splines              Include graphs of splines in output.
   --area-norm                 Make area normalized histograms.
 ```
+
+First lets run a very simple plot of the CV
+
+`PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG plot`
+
+Outputs are as follows
+* MYTAG_v1_PROplot_CV.pdf (CV spectra for main reco variable)
+* MYTAG_v1_other_0_PROplot_CV.pdf (CV spectra for all OTHER variables)
+* MYTAG_v1_PROplot_ErrorBand.pdf (CV spectra + Error band for main reco variable)
+* MYTAG_v1_PROplot_other_0_ErrorBand.pdf (CV spectra + Error band for all OTHER variables)
+* MYTAG_v1_PROplot_Covar.pdf (All covariance Variables)
+* MYTAG_v1_PROplot_CV.pdf (CV spectra for main reco variable)
+* MYTAG_v1_PROplot.root (Root file containing above into)
+
+
+The following is the output of MYTAG_v1_PROplot_Errorband.pdf
+
+<img src="https://github.com/user-attachments/assets/d2719b40-7ddc-4741-9f91-77aa5c07e938" width="600"/>
+
+You will note there is "data", which here is just the expected CV (or asimov data) as we have not specified otherwise. Lets change that and inject a signal. We do this using `--inject` followed by the physics parameters values you want. E.g a 10eV^2 sterile with a sin^2thetamumu of 0.3. The physics parameters are defined in your model (e.g in `PROmodel.h`)
+
+`PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG --inject 10. 0.3 plot`
+
+Now we get (a) an additional file  `MYTAG_v1_PROplot_Osc.pdf` and also out ErrorBar plot now has "data" corresponding to the fake-data injected point. 
+
+<img src="https://github.com/user-attachments/assets/2adeb580-f728-49bf-bebd-953a86a00e7b" width="600"/>
+
+You will note you overwrote the last PDF. This is not always wanted behavior. You could change the `tag` but that would mean remaking the binaries. This is where `-o` or `--output` is useful. This allows you to have a secondary tag used for printing out only and allows you to generate many different plots without overwriting. 
+
+You can also inject systematic shifts. E.g in this example we shift the `RPA_CCQE` up by 1 sigma and `NormCCMEC` down by 2 sigma. Note we use `-o RPA1CCMEC2` to not overwrite the last plot.
+
+`PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG -o RPA1CCMEC2 --inject 10. 0.3  --inject-systs RPA_CCQE 1.0 NormCCMEC -2.0 plot `
+
+
 
 
 
