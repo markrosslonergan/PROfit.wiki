@@ -3,7 +3,7 @@ This tutorial assumes that you are relatively familiar with the v1.0.x style XML
 
 The purpose of this walk though is to show the commands and output for a variety of different combinations and studies currently possible in PROfit. 
 
-Note: This walk-through has been developed and tested on **v1.0.3 PROfit release**. We will update accordingly. 
+Note: This walk-through has been developed and tested on **v1.0.3 PROfit release** [v1.0.3](https://github.com/markrosslonergan/Elephant_Vanishes/releases/tag/v1.0.3). We will update accordingly. 
 
 The primary XML we will be using is called `PROfit_WalkThough_June2025.xml`. It points to two simple SBND files and 2 simple ICARUS files for a simple numu disappearance only analysis. Take a look at the XML and see if you understand the systematics being used. Note the files are simple test files and not real physics for the most part!
 
