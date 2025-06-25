@@ -66,3 +66,43 @@ Subcommands:
   fc                          Run Feldman-Cousins for this injected signal
   protest                     Testing ground for rapid quick tests.
 ```
+
+I will now go though the SUBCOMMANDS one by one outlining their usage and outputs. 
+
+
+## Subcommand: `process`
+`process` has no additional options or flags. 
+
+`process` is the subcommand used to process all input MC and data root files as defined in the xml, and serialize into a small lightweight binary files. This is true for all CV montecarlo as well as systematics needed to form all covariance and splines for the given binning as defined in the xml. 
+
+Once process has been run once, and binary files produced, they are used instead of directly loading the root files in **all future subcommands that share the same `tag`** . This is indeed the point of a `--tag`, to indicate a single processing of the root files into serialized binary files. 
+
+`process` is unique in that it will run automatically if the binary files are not automatically found. So manually running `process` is not needed. When the binary files are created a hash of the XML is saved internally. If you then change the XML (e.g binning or MC root files) and attempt to load the incorrect binaries (e.g you keep the same tag) PROfit will complain and in this case you can manually reprocess with `process` command. Its good practice with PROfie to use `--log mylog.log` or pipe output to a logfile manually. The command is as follows
+
+`PROfit -x PROfit_WalkThough_June2025.xml -t MYTAG --log mylog.log process`
+
+the expected output is two binary files 
+
+`MYTAG_prop.bin  MYTAG_syst.bin`
+
+If you modify the xml and try to run PROfit again with re`process`ing you will get the following error:
+```
+3 main || Loading PROpeller and PROsysts from precalc binary input: MyTutorial_prop.bin
+3 load || Serialization load of PROpeller from file  MyTutorial_prop.bin took 0.0179727 seconds
+3 main || Done loading. Config hash (1789188867) and binary loaded PROpeller (4220862266) are here. 
+1 main || ERROR config hash (1789188867) and binary loaded PROpeller (4220862266)  not compatable! 
+```
+
+If you get this error you can simply re-run process (or change tag, as this will create a new file also). 
+
+## Subcommand: `plot`
+Subcommand `plot` has all global  arguments and options above as well as some plot specific ones: `PROfit plot --help` : 
+```
+Make plots of CV, or injected point with error bars and covariance.
+Usage: PROfit plot [OPTIONS]
+
+Options:
+  -h,--help                   Print this help message and exit
+  --with-splines              Include graphs of splines in output.
+  --area-norm                 Make area normalized histograms.
+```
