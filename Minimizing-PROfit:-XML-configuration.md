@@ -76,6 +76,7 @@ Here is a example snapshot of two MCFiles.
          model_rule            = "1"
          true_param_name       = "trueE" 
          true_L_name           = "trueL / 1000"
+         other_param_names     = "reco_p_mu;reco_cos_mu"
          pdg_name              = "truePDG"
          incl_systematics      = "true"
          additional_weight     = "CC==1"
@@ -91,6 +92,7 @@ Here is a example snapshot of two MCFiles.
          model_rule            = "2"
          true_param_name       = "trueE" 
          true_L_name           = "trueL / 1000"
+         other_param_names     = "reco_p_mu;reco_cos_mu"
          pdg_name              = "truePDG"
          additional_weight     = "(CC==1)*0.3"
          />
@@ -107,19 +109,31 @@ The most important aspect is the `branch` tag with the following attributes
 * `pdg_name` :  Not currently used, oscillated via model rules as described above. 
 * `incl_systematics` : Whether this branch should look for systematic variations. This is true by default.
 * `additional_weight` : Can be a cut (defined as any TTreeFormula) or scaling to apply event by event. eg `0.5*pot/sin(1+x)` if `pot` and `x` were branches in the TTree or Friended TTree.
+* `other_param_names` : The "other" var (i.e., plot only variables) formulas given as a semicolon separated list. There must be exactly the same number of formulas in this as there are `otherbins` in the `channels`, and they should be in the same order.
 
 ## The `variation` section (aka defining systematics!)
-Any systematics that are in the allowlist are applied to all MCfiles. You must tell PROfit how to handle each systematic. Currently the options are "covariance" and "spline." In "covariance" mode a covariance matrix will be created using the universes provided for that systematic in the MCFile. This mode assumes the response for that systematic is linear, i.e., a 2 sigma shift would have twice the effect as a 1 sigma shift. In "spline" mode a cubic spline is created using the weights in the MCFile. "Spline" systematics can represent non-linear effects, but at the moment we do not account for correlations between "spline" systematics. "Spline" systematics will also have worse performance than "covariance" systematics, and so one should prefer "covariance" systematics unless there is a reason to expect a non-linear effect.
+Any systematics that are in the allowlist are applied to all MCfiles. You must tell PROfit how to handle each systematic. Currently the options are "covariance," "spline," "mcstat," "norm," and "flat." 
+
+In "covariance" mode a covariance matrix will be created using the universes provided for that systematic in the MCFile. This mode assumes the response for that systematic is linear, i.e., a 2 sigma shift would have twice the effect as a 1 sigma shift. In "spline" mode a cubic spline is created using the weights in the MCFile. "Spline" systematics can represent non-linear effects, but at the moment we do not account for correlations between "spline" systematics. "Spline" systematics will also have worse performance than "covariance" systematics, and so one should prefer "covariance" systematics unless there is a reason to expect a non-linear effect.
+
+"Norm" and "flat" are similar except "norm" will create a spline systematic which affects the normalization, while "flat" will create a diagonal covariance matrix where all the diagonal elements have the same value (i.e., an uncorrelated normalization uncertainty). Note that the spline-like "norm" systs will be correlated across bins, while the covariance-like "flat" is explicitly diagonal and hence uncorrelated across bins. These systematics can be specified to only affect certain subchannels. In the examples below we specify the name as `nu_ICARUS_numu_n` which will match any subchannel with this string in the name. In the channels specified above, this would affect only the ICARUS, numu channel, nc subchannel. The flat uncertainty below on the other hand will match the SBND numu channel, nc subchannel in addition to the ICARUS numu channel, nc subchannel.
+
+Finally, the `mcstat` type systematic below is a special systematic type which will create a diagonal covariance matrix with the unscaled MC statistical uncertainty along the diagonal. "Unscaled" in this case means that the pot scaling, MCFile scale attribute, and `additional_weight` scaling are not included when calculating the MC statistical uncertainty. If additional_weight is 0 though, that event will not be counted in the MC stats. This allows for implementing selection cuts using `additional_weight`.
 ```xml
 <variation_list>
-    <allowlist type="covariance">expskin_Flux</allowlist>  
-    <allowlist type="spline">GENIEReWeight_SBN_v1_multisigma_ZExpA2CCQE</allowlist>
+    <allowlist type="mcstat" plotname="MC Stat"></allowlist>
+    <allowlist type="covariance" tag="flux">expskin_Flux</allowlist>  
+    <allowlist type="spline" plotname="ZExpA1" tag="xsec, ZExp" binning="truth">GENIEReWeight_SBN_v1_multisigma_ZExpA1CCQE</allowlist>
+    <allowlist type="spline" plotname="ZExpA2" tag="xsec, ZExp" binning="other1">GENIEReWeight_SBN_v1_multisigma_ZExpA2CCQE</allowlist>
+    <allowlist type="spline" plotname="ZExpA3" tag="xsec, ZExp" binning="truth">GENIEReWeight_SBN_v1_multisigma_ZExpA3CCQE</allowlist>
+    <allowlist type="spline" plotname="ZExpA4" tag="xsec, ZExp" knobvals="-1 1 -2 2 -3 3">GENIEReWeight_SBN_v1_multisigma_ZExpA4CCQE</allowlist>
+    <allowlist type="norm" binning="reco" plotname="FluxNorm">nu_ICARUS_numu_n:0.02</allowlist>
+    <allowlist type="flat" plotname="flat 1%">_numu_n:0.01</allowlist>
 </variation_list>
 ```
-Can also be configured to use ALL systematics in the file, except ones on denylist. This is MUCH more dangerous, be careful. E.g
-```xml
-<variation_list>
-    <denylist>expskin_Flux</denylist>  
-</variation_list>
-```
- 
+There are several attributes in the `allowlist` elements above:
+* `type` : Specifies the systematic type. Options are `mcstat`, `flat`, `norm`, `covariance`, `spline`
+* `plotname` : Specifies a name other than the name in between the `<allowlist>` tags to use for plots. This name is also supported when specifying systematics by name from the commandline (e.g., using `--syst-list` or `--exclude-systs`).
+* `tag` : A comma separated list of tags for this systematic. When calling `--syst-list` or `--exclude-systs` from the command line you can specify a tag instead of an individual systematic, and all systematics in the xml with that tag will be used/excluded.
+* `binning` : The binning to use for "spline" and "norm" type systematics. ("Covariance", "mcstat", and "flat" are always in the reco binning for whatever variable you are plotting in.) The options are "reco", "truth", and "otherX" where `X` is some number. The "reco" option will create a spline for each reco bin, the "truth" option will create a spline for each true bin, and the "otherX" option will create a spline for each bin of the Xth other variable.
+* `knobvals` : For spline systematics we prefer to read the knob value for each weight from the input file. If the file does not contain the correct branch for reading the knob values, we will assume `-3, -2, -1, 0, 1, 2, 3` as the order of the weights since this is the default when using CAFAna to make Trees. To override this default, or the override the values in the input file, you can specify the knob values using this attribute in a space separated list. Note that the length of the knob value list should be the same as the number of weights in the input file. 
