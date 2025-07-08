@@ -10,7 +10,6 @@ Everything that is user definable about the selection/spectra/systematics/binnin
 <channel name="numu" unit="Reconstructed Neutrino Energy [GeV]">
     <bins edges="0.3 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.25 1.5 2.0 2.5 3.0"/>
     <truebins min="0" max="2" nbins="200"/>
-    <truebins min="0" max="2" nbins="200"/>
     <otherbins min="0" max="2" nbins="20"/>
     <subchannel name="cc" plotname="#nu_{#mu} CC" color="#FF6961"/>
     <subchannel name="nc" plotname="#nu_{#mu} NC" color = "#77DD77" />
