@@ -1,4 +1,5 @@
-#General Installation Instructions
+# General Installation Instructions
+
 You should start from an environment with ROOT, HDF5, and BOOST already installed or setup. These can be installed on linux with apt-get, or on mac with homebrew. On the FNAL servers, you can get these setup by running:
 
 ```
