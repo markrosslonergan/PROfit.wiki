@@ -1,6 +1,9 @@
 # Adaptive MCMC Sampling in PROfit
 
-This is a quick breakdown of PROfit framework's approach to **Adaptive Markov Chain Monte Carlo (MCMC)** sampling. This page provides a brief guide to the adaptive proposal mechanism used in PROfit, the motivation behind it, and technical details to help users and developers understand, debug, and hopefully extend the codebase.
+This is a quick breakdown of PROfit framework's implementation to **Adaptive Markov Chain Monte Carlo (MCMC)** sampling. This page provides a brief guide to the adaptive proposal mechanism used in PROfit, the motivation behind it, and technical details to help users and developers understand, debug, and hopefully extend the codebase.
+
+For the most part,  Heikki Haario, Eero Saksman, Johanna Tamminen (2001). _An adaptive Metropolis algorithm_ is a good reference. 
+
 
 ---
 
@@ -18,7 +21,6 @@ This is where MCMC comes into play. Its powerful technique for generating sample
 **Why adaptive? MCMC**  
 Standard MCMC (Metropolis-Hastings) requires a user-tuned proposal distribution, which is often inefficient or needs time-consuming tuning. Adaptive MCMC **learns** the optimal proposal width, shape, and orientation during sampling, making it easier to use and more efficient.
 
-- Heikki Haario, Eero Saksman, Johanna Tamminen (2001). _An adaptive Metropolis algorithm_
 
 ---
 
