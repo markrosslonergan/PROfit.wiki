@@ -38,16 +38,6 @@ PROfit uses an **adaptive multivariate Gaussian proposal**, where the proposal c
     - If acceptance rate > 23.4%, **increase** the scale 
     - If acceptance rate < 23.4%, **decrease** the scale 
 
-### Key Parameters in the Code
-
-- `cov`: The current empirical covariance estimate, capturing parameter correlations.
-- `scale`: The global scaling factor, adapted to maintain the target acceptance.
-- `beta`: Controls the blend between the empirical covariance and a fixed diagonal for stability.
-
-**This approach enables "automatic tuning"** of proposals, making it robust and user-friendly.
-
----
-
 ## 3. Multivariate Sampling: Why We Need L such that A = LLᵀ
 
 ### Why Decompose the Covariance?
@@ -87,8 +77,8 @@ Even with adaptation, MCMC samples are **correlated**—each sample depends on t
 
 ### Diagnosing Autocorrelation
 
-It's common to **plot autocorrelation** for each parameter:
+It's common to **plot autocorrelation** for each parameter. PROfit can output info for these, but the plots are made in the jupyter-notebook contained in the `other` folder. Here is an example showing good short autocorrelation that is gone from all samples by 50 lag.
 
-<img width="1993" height="1248" alt="image" src="https://github.com/user-attachments/assets/0fb0ae70-34f8-4335-85e1-0254171025cd" />
+<img src="https://github.com/user-attachments/assets/0fb0ae70-34f8-4335-85e1-0254171025cd" width="1200"/>
 
 You ideally want **autocorrelation times** (the number of steps to near-independence) to be as small as possible—this validates that the adaptive proposal is tuned well.
