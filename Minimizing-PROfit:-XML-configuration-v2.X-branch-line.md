@@ -4,29 +4,29 @@ Everything that is user definable about the selection/spectra/systematics/binnin
 ## The Mode, Detector, Channel and binning (aka the Bookeeping Section)
 ```xml
 <mode name="nu" />
-<detector name="SBND" />
-<detector name="ICARUS" />
+<detector name="SBND" pot="6.6e20"/>
+<detector name="ICARUS" pot="13.2e20"/>
 
-<channel name="numu" unit="Reconstructed Neutrino Energy [GeV]">
-    <bins edges="0.3 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.25 1.5 2.0 2.5 3.0"/>
-    <truebins min="0" max="2" nbins="200"/>
-    <otherbins min="0" max="2" nbins="20"/>
-    <subchannel name="cc" plotname="#nu_{#mu} CC" color="#FF6961"/>
-    <subchannel name="nc" plotname="#nu_{#mu} NC" color = "#77DD77" />
-    <subchannel name="cosmic" plotname="Cosmic" color = "#AEC6CF" />
-</channel>
+   <channel name="numu" >
+      <bins unit = "RecoE" edges="0.0 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.5 2.0 2.5 3" />
+      <bins unit = "True L/E" min="0" max="3" nbins="250" plot="false"/>
+      <bins unit = "True E [GeV]" min="0" max="3" nbins="20"/>
+      <subchannel name="cc" plotname="#nu_{#mu} CC" color="#99CCFF"/>
+      <subchannel name="nc" plotname="#nu_{#mu} NC" color="#3D9432"/>
+  </channel>
+  
+  <channel name="nue" >
+      <bins unit = "RecoE" edges="0.0 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.5 2.0 2.5 3" />
+      <bins unit = "True L/E" min="0" max="3" nbins="250" plot="false"/>
+      <bins unit = "True E [GeV]" min="0" max="3" nbins="20"/>
+      <subchannel name="intrinsic" plotname="#nu_{e} CC" color="#33CC33"/>
+  </channel>
+  
 
-<channel name="nue" unit="Reconstructed Neutrino Energy [GeV]">
-    <bins edges="0.0 0.2 0.4 0.8 1.0 1.5 2.0"/>
-    <truebins min="0" max="2" nbins="200"/>
-    <otherbins min="0" max="2" nbins="20"/>
-    <subchannel name="cc" plotname="#nu_{e} CC" color="#FF7962"/>
-    <subchannel name="cosmic" plotname="Cosmic" color = "#77DD90" />
-</channel>
 ```
 The above code configures a single mode (`nu`), two detectors (`SBND` and `ICARUS`), each with two channels (`numu` and `nue`). All channels (and the subchannels that make them up) are duplicated exactly for each detector and mode. 
 
-In reality there is no difference between modes and detectors other than human interpretation. Channels are physical observable reco spectra in a variable with a specified reco binning (given by `<bins>`) and true binning (given by `<truebins>`). The classic example is reconstructed neutrino energy for reco variable and `L/E` for true variable for an oscillation fit, but it could be anything. Binning in truth and reco can vary between different channels. 
+In reality there is no difference between modes and detectors other than human interpretation. Channels correspond to physical observable spectra in a variable with a specified binning (given by `<bins>`). We can have any number of variables, although the fitting takes place in one of them (currently the default first variable). The classic example is two variables: a reconstructed neutrino energy for reco variable and `L/E` for true variable for an oscillation fit, but it could be anything. Binning in variables vary between different channels. 
 
 Each channel is made up of any number of `subchannels` which consist of truth level breakdowns of the prediction, broken down because we want to either (a) Have our model act differently on each subchannel, such as numu's and nue's oscillating differently (b) Apply systematic differently to subchannels. The subchannels are a truth level definition and are not physical, we can't say if an even in data is from a particular subchannel, just the parent channel. When we want to do fits we collapse the subchannels, adding their events into a single channel spectra. By construction each subchannel in a given channel must have the same binning as each other in order to collapse correctly.
 
@@ -43,12 +43,14 @@ This section is incomplete but allows for the definition of all physics "rules" 
 <model tag="numudis">
     <rule index="0" name="No Osc"/>
     <rule index="1" name="Numu Dis"/>
+    <parameter variable_index = "1" name="L/E"/>
 </model>
 
 
 <model tag="nueapp">
     <rule index="0" name="No Osc"/>
     <rule index="1" name="Nue App"/>
+    <parameter variable_index = "1" name="L/E"/>
 </model>
 
 <model tag="3+1">
@@ -56,10 +58,11 @@ This section is incomplete but allows for the definition of all physics "rules" 
     <rule index="1" name="Numu Dis"/>
     <rule index="2" name="Nue App"/>
     <rule index="3" name="Nue Dis"/>
+    <parameter variable_index = "1" name="L/E"/>
 </model>
 
 ```
-The above tells us that in the model "3+1" we will have three possible rules, identified by the index's 0,1,2 and correspond to No Osc, NuMU appearance and NuApp. Mode index `0` should always correspond to no-effect and subchannels will default to this if none other are given.
+The above tells us that in the model "3+1" we will have three possible rules, identified by the index's 0,1,2 and correspond to No Osc, NuMU appearance and NuApp. Mode index `0` should always correspond to no-effect and subchannels will default to this if none other are given. All models only have 1 parameter they depend on (outside of the fitting parameters). This is defined by  <parameter variable_index = "1" name="L/E"/> which says that internally "L/E" maps to variable number 1 we load in. 
 
 ## The `MCfile` section (aka where does our Monte Carlo go?)
 This is the most important, but complex XML element. It explains what, where and why in regards the defined subchannels of the analysis. 
@@ -71,44 +74,23 @@ Here is a example snapshot of two MCFiles.
     <friend treename="events/multisigmaTree" />
      <branch
          associated_subchannel = "nu_SBND_numu_cc"
-         name                  = "recoE"
          model_rule            = "1"
-         true_param_name       = "trueE" 
-         true_L_name           = "trueL / 1000"
-         other_param_names     = "reco_p_mu;reco_cos_mu"
-         pdg_name              = "truePDG"
-         incl_systematics      = "true"
-         additional_weight     = "CC==1"
-         />
-</MCFile>
-
-<MCFile treename="events/selectedNu" filename="input.filelist" scale = "1.0" pot="6.6e20"> 
-    <friend treename="events/multisimTree" />
-    <friend treename="events/multisigmaTree"/>
-     <branch
-         associated_subchannel = "nu_SBND_nue_cc"
-         name                  = "recoE"
-         model_rule            = "2"
-         true_param_name       = "trueE" 
-         true_L_name           = "trueL / 1000"
-         other_param_names     = "reco_p_mu;reco_cos_mu"
-         pdg_name              = "truePDG"
-         additional_weight     = "(CC==1)*0.3"
-         />
+         additional_weight     = "0.9*CC*(truePDG == 14 || truePDG == -14)*(recoE>0)"
+         >
+         <variable>recoE</variable>
+         <variable>trueL/(trueE*1000.0)</variable>
+         <variable>trueE</variable>
+     </branch>
 </MCFile>
 ```
 The first few attributes give the filename (aka full path to the file) and the treename to load. Now we often have many trees in a file, so the `friend` element allows for friending any umber of TTrees from the same or multiple files. 
 
 The most important aspect is the `branch` tag with the following attributes
 * `associated_subchannel` :  This is the subchannel to fill with this file (in mode_detector_channel_subchannel unique tag defined above)
-* `name` : Its called name, but this is the actual formula to fill into the subchannel (it can be anything a TTreeFormula can take, so any function of branch names
 * `model_rule` : What rule to apply? Use the index defined in `model` above. defaults to 0, i.e no rule.
-* `true_param_name` :  The truth formula, again anything a TTreeFormula or TTree->Draw() can use.
-* `true_L_name` : Will make this more generic soon in regards any umber of truth variables, hard coded for L: baseline right now. Again a TTreeFormula enabled input.
-* `pdg_name` :  Not currently used, oscillated via model rules as described above. 
 * `incl_systematics` : Whether this branch should look for systematic variations. This is true by default.
 * `additional_weight` : Can be a cut (defined as any TTreeFormula) or scaling to apply event by event. eg `0.5*pot/sin(1+x)` if `pot` and `x` were branches in the TTree or Friended TTree.
-* `other_param_names` : The "other" var (i.e., plot only variables) formulas given as a semicolon separated list. There must be exactly the same number of formulas in this as there are `otherbins` in the `channels`, and they should be in the same order.
+* `variable` :  Whatever variable you want to fill into each variable, as defined by the binning in <bins> above. If you have three variables defined in the top of the XML you need three variables here. They can be ANYTHING that a TTreeFormula or Draw command can take as input. 
 
 ## The `variation` section (aka defining systematics!)
 Any systematics that are in the allowlist are applied to all MCfiles. You must tell PROfit how to handle each systematic. Currently the options are "covariance," "spline," "mcstat," "norm," and "flat." 
