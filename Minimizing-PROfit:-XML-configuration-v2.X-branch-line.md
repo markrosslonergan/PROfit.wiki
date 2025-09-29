@@ -1,4 +1,7 @@
 # Getting started with PROfit: PROconfig the configuration XML # 
+
+NOTE: This page assumes you are using the, recommended, version v2.0+ and above. 
+
 Everything that is user definable about the selection/spectra/systematics/binning and physics model is configurable at run time with a single configuration XML. All PROfit executables take the argument `-x  myconfig.xml` or `--xml myconfig.xml`. Here we will describe the basic sections of a configuration xml
 
 ## The Mode, Detector, Channel and binning (aka the Bookeeping Section)
