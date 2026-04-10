@@ -13,6 +13,8 @@ Welcome to the PROfit wiki! We will be building up a more comprehensive set of d
          =@@@@:            =@@@@-     +@@@@+.   -*%@@@@@@@@@@%+:       %@@@=      :@@@@.    =%@@@@@@*         
          :===-.            :====.      -====.     .:-=++++=-:.         -===:      .===-.     .-=++=-:         
                                                                                                                                                                            
+Latest Doxygen documentation: [DoxyGen](https://markrosslonergan.github.io/Elephant_Vanishes/)
+
 Instructions to install: [Installation](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/General-Installation-Guide)
 
 How to read/use PRofit XMLs Tutorial: [XML Tutorial](https://github.com/markrosslonergan/Elephant_Vanishes/wiki/Minimizing-PROfit:-XML-configuration)
